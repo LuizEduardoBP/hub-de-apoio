@@ -27,6 +27,7 @@ abstract final class NotificationChannels {
   static const String actionWaterQuickAdd = 'water_quick_add';
   static const String actionWorkoutConfirm = 'workout_confirm';
   static const String actionWorkoutSnooze = 'workout_snooze_15m';
+  static const String actionWellbeingPauseDone = 'wellbeing_pause_done';
 
   /// Canais Android criados na inicialização do plugin.
   static List<AndroidNotificationChannel> get androidChannels => const [
@@ -80,6 +81,7 @@ abstract final class NotificationChannels {
       actionWaterQuickAdd => '+200 ml',
       actionWorkoutConfirm => 'Concluir treino',
       actionWorkoutSnooze => 'Adiar 15 min',
+      actionWellbeingPauseDone => 'Fiz a pausa',
       _ => actionId,
     };
   }
@@ -146,6 +148,7 @@ abstract final class NotificationChannels {
           priority: Priority.low,
           playSound: false,
           enableVibration: false,
+          actions: androidActions.isEmpty ? null : androidActions,
         ),
         iOS: const DarwinNotificationDetails(
           presentAlert: true,

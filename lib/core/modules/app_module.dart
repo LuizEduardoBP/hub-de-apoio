@@ -106,4 +106,9 @@ abstract interface class AppModule {
     Map<String, Object?> data, {
     required BackupImportMode mode,
   });
+
+  /// Hook chamado pelo [ModuleRegistry] quando o módulo é desativado pelo usuário.
+  ///
+  /// Útil para interromper serviços nativos em segundo plano sem apagar histórico.
+  Future<void> onModuleDisabled();
 }

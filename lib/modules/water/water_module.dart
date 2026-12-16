@@ -208,4 +208,7 @@ class WaterModule implements AppModule {
   }) {
     return WaterDao(db).importModuleData(data, mode: mode);
   }
+
+  @override
+  Future<void> onModuleDisabled() async {}
 }

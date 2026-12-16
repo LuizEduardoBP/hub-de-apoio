@@ -1,23 +1,14 @@
 import 'package:drift/drift.dart';
-import 'package:flutter/material.dart';
 
 import '../database/app_database.dart';
 import '../database/uuid_v7.dart';
 import 'app_module.dart';
 
 /// Módulos futuros exibidos no Catálogo com selo "Em breve".
-const List<UpcomingModuleInfo> kUpcomingModules = [
-  UpcomingModuleInfo(
-    id: 'digital_wellbeing',
-    name: 'Saúde Digital',
-    shortDescription:
-        'Pausas conscientes de tela, blocos de foco e descanso noturno no seu ritmo.',
-    icon: Icons.self_improvement_rounded,
-    accentColor: Color(0xFF7B6EA6),
-    category: ModuleCategory.wellbeing,
-    phaseLabel: 'Fase 3',
-  ),
-];
+///
+/// Todos os 4 módulos do roadmap inicial (Remédios, Água, Exercícios e
+/// Saúde Digital) já estão ativos e plugados no [ModuleRegistry].
+const List<UpcomingModuleInfo> kUpcomingModules = [];
 
 /// Registro central dos módulos plugáveis do Hub de Apoio.
 ///
@@ -111,6 +102,10 @@ class ModuleRegistry {
       );
     } else {
       await db.setInstalledModuleEnabled(moduleId, enabled);
+    }
+
+    if (!enabled) {
+      await module.onModuleDisabled();
     }
 
     if (onChanged != null) {

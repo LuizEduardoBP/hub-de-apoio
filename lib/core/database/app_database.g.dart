@@ -6595,6 +6595,1827 @@ class WorkoutLogsCompanion extends UpdateCompanion<WorkoutLog> {
   }
 }
 
+class $WellbeingSettingsTable extends WellbeingSettings
+    with TableInfo<$WellbeingSettingsTable, WellbeingSetting> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WellbeingSettingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: generateUuidV7,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowUtcEpochMs,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowUtcEpochMs,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pauseIntervalMinMeta = const VerificationMeta(
+    'pauseIntervalMin',
+  );
+  @override
+  late final GeneratedColumn<int> pauseIntervalMin = GeneratedColumn<int>(
+    'pause_interval_min',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(50),
+  );
+  static const VerificationMeta _pauseDurationSecMeta = const VerificationMeta(
+    'pauseDurationSec',
+  );
+  @override
+  late final GeneratedColumn<int> pauseDurationSec = GeneratedColumn<int>(
+    'pause_duration_sec',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(300),
+  );
+  static const VerificationMeta _nightModeEnabledMeta = const VerificationMeta(
+    'nightModeEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> nightModeEnabled = GeneratedColumn<bool>(
+    'night_mode_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("night_mode_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _nightModeStartMinMeta = const VerificationMeta(
+    'nightModeStartMin',
+  );
+  @override
+  late final GeneratedColumn<int> nightModeStartMin = GeneratedColumn<int>(
+    'night_mode_start_min',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(22 * 60),
+  );
+  static const VerificationMeta _remindersEnabledMeta = const VerificationMeta(
+    'remindersEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> remindersEnabled = GeneratedColumn<bool>(
+    'reminders_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("reminders_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _androidMonitorEnabledMeta =
+      const VerificationMeta('androidMonitorEnabled');
+  @override
+  late final GeneratedColumn<bool> androidMonitorEnabled =
+      GeneratedColumn<bool>(
+        'android_monitor_enabled',
+        aliasedName,
+        false,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("android_monitor_enabled" IN (0, 1))',
+        ),
+        defaultValue: const Constant(false),
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    pauseIntervalMin,
+    pauseDurationSec,
+    nightModeEnabled,
+    nightModeStartMin,
+    remindersEnabled,
+    androidMonitorEnabled,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'wellbeing_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WellbeingSetting> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('pause_interval_min')) {
+      context.handle(
+        _pauseIntervalMinMeta,
+        pauseIntervalMin.isAcceptableOrUnknown(
+          data['pause_interval_min']!,
+          _pauseIntervalMinMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pause_duration_sec')) {
+      context.handle(
+        _pauseDurationSecMeta,
+        pauseDurationSec.isAcceptableOrUnknown(
+          data['pause_duration_sec']!,
+          _pauseDurationSecMeta,
+        ),
+      );
+    }
+    if (data.containsKey('night_mode_enabled')) {
+      context.handle(
+        _nightModeEnabledMeta,
+        nightModeEnabled.isAcceptableOrUnknown(
+          data['night_mode_enabled']!,
+          _nightModeEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('night_mode_start_min')) {
+      context.handle(
+        _nightModeStartMinMeta,
+        nightModeStartMin.isAcceptableOrUnknown(
+          data['night_mode_start_min']!,
+          _nightModeStartMinMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reminders_enabled')) {
+      context.handle(
+        _remindersEnabledMeta,
+        remindersEnabled.isAcceptableOrUnknown(
+          data['reminders_enabled']!,
+          _remindersEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('android_monitor_enabled')) {
+      context.handle(
+        _androidMonitorEnabledMeta,
+        androidMonitorEnabled.isAcceptableOrUnknown(
+          data['android_monitor_enabled']!,
+          _androidMonitorEnabledMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WellbeingSetting map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WellbeingSetting(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      pauseIntervalMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pause_interval_min'],
+      )!,
+      pauseDurationSec: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pause_duration_sec'],
+      )!,
+      nightModeEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}night_mode_enabled'],
+      )!,
+      nightModeStartMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}night_mode_start_min'],
+      )!,
+      remindersEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}reminders_enabled'],
+      )!,
+      androidMonitorEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}android_monitor_enabled'],
+      )!,
+    );
+  }
+
+  @override
+  $WellbeingSettingsTable createAlias(String alias) {
+    return $WellbeingSettingsTable(attachedDatabase, alias);
+  }
+}
+
+class WellbeingSetting extends DataClass
+    implements Insertable<WellbeingSetting> {
+  final String id;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+
+  /// Intervalo em minutos entre lembretes de pausa consciente (padrão 50 min).
+  final int pauseIntervalMin;
+
+  /// Duração da pausa guiada em segundos (padrão 300 s = 5 min).
+  final int pauseDurationSec;
+
+  /// Lembrete suave de "Modo Noite" para desacelerar antes de dormir.
+  final bool nightModeEnabled;
+
+  /// Início do Modo Noite em minutos desde 00:00 (padrão 22:00 = 1320).
+  final int nightModeStartMin;
+
+  /// Liga/desliga notificações contextuais do Nível 1.
+  final bool remindersEnabled;
+
+  /// Liga/desliga monitoramento de apps + overlay gentil no Android (Nível 2).
+  final bool androidMonitorEnabled;
+  const WellbeingSetting({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.pauseIntervalMin,
+    required this.pauseDurationSec,
+    required this.nightModeEnabled,
+    required this.nightModeStartMin,
+    required this.remindersEnabled,
+    required this.androidMonitorEnabled,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['pause_interval_min'] = Variable<int>(pauseIntervalMin);
+    map['pause_duration_sec'] = Variable<int>(pauseDurationSec);
+    map['night_mode_enabled'] = Variable<bool>(nightModeEnabled);
+    map['night_mode_start_min'] = Variable<int>(nightModeStartMin);
+    map['reminders_enabled'] = Variable<bool>(remindersEnabled);
+    map['android_monitor_enabled'] = Variable<bool>(androidMonitorEnabled);
+    return map;
+  }
+
+  WellbeingSettingsCompanion toCompanion(bool nullToAbsent) {
+    return WellbeingSettingsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      pauseIntervalMin: Value(pauseIntervalMin),
+      pauseDurationSec: Value(pauseDurationSec),
+      nightModeEnabled: Value(nightModeEnabled),
+      nightModeStartMin: Value(nightModeStartMin),
+      remindersEnabled: Value(remindersEnabled),
+      androidMonitorEnabled: Value(androidMonitorEnabled),
+    );
+  }
+
+  factory WellbeingSetting.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WellbeingSetting(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      pauseIntervalMin: serializer.fromJson<int>(json['pauseIntervalMin']),
+      pauseDurationSec: serializer.fromJson<int>(json['pauseDurationSec']),
+      nightModeEnabled: serializer.fromJson<bool>(json['nightModeEnabled']),
+      nightModeStartMin: serializer.fromJson<int>(json['nightModeStartMin']),
+      remindersEnabled: serializer.fromJson<bool>(json['remindersEnabled']),
+      androidMonitorEnabled: serializer.fromJson<bool>(
+        json['androidMonitorEnabled'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'pauseIntervalMin': serializer.toJson<int>(pauseIntervalMin),
+      'pauseDurationSec': serializer.toJson<int>(pauseDurationSec),
+      'nightModeEnabled': serializer.toJson<bool>(nightModeEnabled),
+      'nightModeStartMin': serializer.toJson<int>(nightModeStartMin),
+      'remindersEnabled': serializer.toJson<bool>(remindersEnabled),
+      'androidMonitorEnabled': serializer.toJson<bool>(androidMonitorEnabled),
+    };
+  }
+
+  WellbeingSetting copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    int? pauseIntervalMin,
+    int? pauseDurationSec,
+    bool? nightModeEnabled,
+    int? nightModeStartMin,
+    bool? remindersEnabled,
+    bool? androidMonitorEnabled,
+  }) => WellbeingSetting(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    pauseIntervalMin: pauseIntervalMin ?? this.pauseIntervalMin,
+    pauseDurationSec: pauseDurationSec ?? this.pauseDurationSec,
+    nightModeEnabled: nightModeEnabled ?? this.nightModeEnabled,
+    nightModeStartMin: nightModeStartMin ?? this.nightModeStartMin,
+    remindersEnabled: remindersEnabled ?? this.remindersEnabled,
+    androidMonitorEnabled: androidMonitorEnabled ?? this.androidMonitorEnabled,
+  );
+  WellbeingSetting copyWithCompanion(WellbeingSettingsCompanion data) {
+    return WellbeingSetting(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      pauseIntervalMin: data.pauseIntervalMin.present
+          ? data.pauseIntervalMin.value
+          : this.pauseIntervalMin,
+      pauseDurationSec: data.pauseDurationSec.present
+          ? data.pauseDurationSec.value
+          : this.pauseDurationSec,
+      nightModeEnabled: data.nightModeEnabled.present
+          ? data.nightModeEnabled.value
+          : this.nightModeEnabled,
+      nightModeStartMin: data.nightModeStartMin.present
+          ? data.nightModeStartMin.value
+          : this.nightModeStartMin,
+      remindersEnabled: data.remindersEnabled.present
+          ? data.remindersEnabled.value
+          : this.remindersEnabled,
+      androidMonitorEnabled: data.androidMonitorEnabled.present
+          ? data.androidMonitorEnabled.value
+          : this.androidMonitorEnabled,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingSetting(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('pauseIntervalMin: $pauseIntervalMin, ')
+          ..write('pauseDurationSec: $pauseDurationSec, ')
+          ..write('nightModeEnabled: $nightModeEnabled, ')
+          ..write('nightModeStartMin: $nightModeStartMin, ')
+          ..write('remindersEnabled: $remindersEnabled, ')
+          ..write('androidMonitorEnabled: $androidMonitorEnabled')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    pauseIntervalMin,
+    pauseDurationSec,
+    nightModeEnabled,
+    nightModeStartMin,
+    remindersEnabled,
+    androidMonitorEnabled,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WellbeingSetting &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.pauseIntervalMin == this.pauseIntervalMin &&
+          other.pauseDurationSec == this.pauseDurationSec &&
+          other.nightModeEnabled == this.nightModeEnabled &&
+          other.nightModeStartMin == this.nightModeStartMin &&
+          other.remindersEnabled == this.remindersEnabled &&
+          other.androidMonitorEnabled == this.androidMonitorEnabled);
+}
+
+class WellbeingSettingsCompanion extends UpdateCompanion<WellbeingSetting> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> pauseIntervalMin;
+  final Value<int> pauseDurationSec;
+  final Value<bool> nightModeEnabled;
+  final Value<int> nightModeStartMin;
+  final Value<bool> remindersEnabled;
+  final Value<bool> androidMonitorEnabled;
+  final Value<int> rowid;
+  const WellbeingSettingsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.pauseIntervalMin = const Value.absent(),
+    this.pauseDurationSec = const Value.absent(),
+    this.nightModeEnabled = const Value.absent(),
+    this.nightModeStartMin = const Value.absent(),
+    this.remindersEnabled = const Value.absent(),
+    this.androidMonitorEnabled = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WellbeingSettingsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.pauseIntervalMin = const Value.absent(),
+    this.pauseDurationSec = const Value.absent(),
+    this.nightModeEnabled = const Value.absent(),
+    this.nightModeStartMin = const Value.absent(),
+    this.remindersEnabled = const Value.absent(),
+    this.androidMonitorEnabled = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  static Insertable<WellbeingSetting> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? pauseIntervalMin,
+    Expression<int>? pauseDurationSec,
+    Expression<bool>? nightModeEnabled,
+    Expression<int>? nightModeStartMin,
+    Expression<bool>? remindersEnabled,
+    Expression<bool>? androidMonitorEnabled,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (pauseIntervalMin != null) 'pause_interval_min': pauseIntervalMin,
+      if (pauseDurationSec != null) 'pause_duration_sec': pauseDurationSec,
+      if (nightModeEnabled != null) 'night_mode_enabled': nightModeEnabled,
+      if (nightModeStartMin != null) 'night_mode_start_min': nightModeStartMin,
+      if (remindersEnabled != null) 'reminders_enabled': remindersEnabled,
+      if (androidMonitorEnabled != null)
+        'android_monitor_enabled': androidMonitorEnabled,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WellbeingSettingsCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? pauseIntervalMin,
+    Value<int>? pauseDurationSec,
+    Value<bool>? nightModeEnabled,
+    Value<int>? nightModeStartMin,
+    Value<bool>? remindersEnabled,
+    Value<bool>? androidMonitorEnabled,
+    Value<int>? rowid,
+  }) {
+    return WellbeingSettingsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      pauseIntervalMin: pauseIntervalMin ?? this.pauseIntervalMin,
+      pauseDurationSec: pauseDurationSec ?? this.pauseDurationSec,
+      nightModeEnabled: nightModeEnabled ?? this.nightModeEnabled,
+      nightModeStartMin: nightModeStartMin ?? this.nightModeStartMin,
+      remindersEnabled: remindersEnabled ?? this.remindersEnabled,
+      androidMonitorEnabled:
+          androidMonitorEnabled ?? this.androidMonitorEnabled,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (pauseIntervalMin.present) {
+      map['pause_interval_min'] = Variable<int>(pauseIntervalMin.value);
+    }
+    if (pauseDurationSec.present) {
+      map['pause_duration_sec'] = Variable<int>(pauseDurationSec.value);
+    }
+    if (nightModeEnabled.present) {
+      map['night_mode_enabled'] = Variable<bool>(nightModeEnabled.value);
+    }
+    if (nightModeStartMin.present) {
+      map['night_mode_start_min'] = Variable<int>(nightModeStartMin.value);
+    }
+    if (remindersEnabled.present) {
+      map['reminders_enabled'] = Variable<bool>(remindersEnabled.value);
+    }
+    if (androidMonitorEnabled.present) {
+      map['android_monitor_enabled'] = Variable<bool>(
+        androidMonitorEnabled.value,
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingSettingsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('pauseIntervalMin: $pauseIntervalMin, ')
+          ..write('pauseDurationSec: $pauseDurationSec, ')
+          ..write('nightModeEnabled: $nightModeEnabled, ')
+          ..write('nightModeStartMin: $nightModeStartMin, ')
+          ..write('remindersEnabled: $remindersEnabled, ')
+          ..write('androidMonitorEnabled: $androidMonitorEnabled, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WellbeingMonitoredAppsTable extends WellbeingMonitoredApps
+    with TableInfo<$WellbeingMonitoredAppsTable, WellbeingMonitoredApp> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WellbeingMonitoredAppsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: generateUuidV7,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowUtcEpochMs,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowUtcEpochMs,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _packageNameMeta = const VerificationMeta(
+    'packageName',
+  );
+  @override
+  late final GeneratedColumn<String> packageName = GeneratedColumn<String>(
+    'package_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _appLabelMeta = const VerificationMeta(
+    'appLabel',
+  );
+  @override
+  late final GeneratedColumn<String> appLabel = GeneratedColumn<String>(
+    'app_label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dailyLimitMinMeta = const VerificationMeta(
+    'dailyLimitMin',
+  );
+  @override
+  late final GeneratedColumn<int> dailyLimitMin = GeneratedColumn<int>(
+    'daily_limit_min',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sessionLimitMinMeta = const VerificationMeta(
+    'sessionLimitMin',
+  );
+  @override
+  late final GeneratedColumn<int> sessionLimitMin = GeneratedColumn<int>(
+    'session_limit_min',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(30),
+  );
+  static const VerificationMeta _activeMeta = const VerificationMeta('active');
+  @override
+  late final GeneratedColumn<bool> active = GeneratedColumn<bool>(
+    'active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    packageName,
+    appLabel,
+    dailyLimitMin,
+    sessionLimitMin,
+    active,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'wellbeing_monitored_apps';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WellbeingMonitoredApp> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('package_name')) {
+      context.handle(
+        _packageNameMeta,
+        packageName.isAcceptableOrUnknown(
+          data['package_name']!,
+          _packageNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_packageNameMeta);
+    }
+    if (data.containsKey('app_label')) {
+      context.handle(
+        _appLabelMeta,
+        appLabel.isAcceptableOrUnknown(data['app_label']!, _appLabelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_appLabelMeta);
+    }
+    if (data.containsKey('daily_limit_min')) {
+      context.handle(
+        _dailyLimitMinMeta,
+        dailyLimitMin.isAcceptableOrUnknown(
+          data['daily_limit_min']!,
+          _dailyLimitMinMeta,
+        ),
+      );
+    }
+    if (data.containsKey('session_limit_min')) {
+      context.handle(
+        _sessionLimitMinMeta,
+        sessionLimitMin.isAcceptableOrUnknown(
+          data['session_limit_min']!,
+          _sessionLimitMinMeta,
+        ),
+      );
+    }
+    if (data.containsKey('active')) {
+      context.handle(
+        _activeMeta,
+        active.isAcceptableOrUnknown(data['active']!, _activeMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WellbeingMonitoredApp map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WellbeingMonitoredApp(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      packageName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}package_name'],
+      )!,
+      appLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app_label'],
+      )!,
+      dailyLimitMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}daily_limit_min'],
+      ),
+      sessionLimitMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}session_limit_min'],
+      ),
+      active: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}active'],
+      )!,
+    );
+  }
+
+  @override
+  $WellbeingMonitoredAppsTable createAlias(String alias) {
+    return $WellbeingMonitoredAppsTable(attachedDatabase, alias);
+  }
+}
+
+class WellbeingMonitoredApp extends DataClass
+    implements Insertable<WellbeingMonitoredApp> {
+  final String id;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+
+  /// Nome do pacote Android (ex.: `com.instagram.android`).
+  /// Unicidade parcial (`WHERE deleted_at IS NULL`) garantida por índice SQL.
+  final String packageName;
+  final String appLabel;
+
+  /// Limite diário opcional em minutos.
+  final int? dailyLimitMin;
+
+  /// Limite contínuo por sessão em minutos (padrão 30 min).
+  final int? sessionLimitMin;
+  final bool active;
+  const WellbeingMonitoredApp({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.packageName,
+    required this.appLabel,
+    this.dailyLimitMin,
+    this.sessionLimitMin,
+    required this.active,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['package_name'] = Variable<String>(packageName);
+    map['app_label'] = Variable<String>(appLabel);
+    if (!nullToAbsent || dailyLimitMin != null) {
+      map['daily_limit_min'] = Variable<int>(dailyLimitMin);
+    }
+    if (!nullToAbsent || sessionLimitMin != null) {
+      map['session_limit_min'] = Variable<int>(sessionLimitMin);
+    }
+    map['active'] = Variable<bool>(active);
+    return map;
+  }
+
+  WellbeingMonitoredAppsCompanion toCompanion(bool nullToAbsent) {
+    return WellbeingMonitoredAppsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      packageName: Value(packageName),
+      appLabel: Value(appLabel),
+      dailyLimitMin: dailyLimitMin == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dailyLimitMin),
+      sessionLimitMin: sessionLimitMin == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sessionLimitMin),
+      active: Value(active),
+    );
+  }
+
+  factory WellbeingMonitoredApp.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WellbeingMonitoredApp(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      packageName: serializer.fromJson<String>(json['packageName']),
+      appLabel: serializer.fromJson<String>(json['appLabel']),
+      dailyLimitMin: serializer.fromJson<int?>(json['dailyLimitMin']),
+      sessionLimitMin: serializer.fromJson<int?>(json['sessionLimitMin']),
+      active: serializer.fromJson<bool>(json['active']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'packageName': serializer.toJson<String>(packageName),
+      'appLabel': serializer.toJson<String>(appLabel),
+      'dailyLimitMin': serializer.toJson<int?>(dailyLimitMin),
+      'sessionLimitMin': serializer.toJson<int?>(sessionLimitMin),
+      'active': serializer.toJson<bool>(active),
+    };
+  }
+
+  WellbeingMonitoredApp copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? packageName,
+    String? appLabel,
+    Value<int?> dailyLimitMin = const Value.absent(),
+    Value<int?> sessionLimitMin = const Value.absent(),
+    bool? active,
+  }) => WellbeingMonitoredApp(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    packageName: packageName ?? this.packageName,
+    appLabel: appLabel ?? this.appLabel,
+    dailyLimitMin: dailyLimitMin.present
+        ? dailyLimitMin.value
+        : this.dailyLimitMin,
+    sessionLimitMin: sessionLimitMin.present
+        ? sessionLimitMin.value
+        : this.sessionLimitMin,
+    active: active ?? this.active,
+  );
+  WellbeingMonitoredApp copyWithCompanion(
+    WellbeingMonitoredAppsCompanion data,
+  ) {
+    return WellbeingMonitoredApp(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      packageName: data.packageName.present
+          ? data.packageName.value
+          : this.packageName,
+      appLabel: data.appLabel.present ? data.appLabel.value : this.appLabel,
+      dailyLimitMin: data.dailyLimitMin.present
+          ? data.dailyLimitMin.value
+          : this.dailyLimitMin,
+      sessionLimitMin: data.sessionLimitMin.present
+          ? data.sessionLimitMin.value
+          : this.sessionLimitMin,
+      active: data.active.present ? data.active.value : this.active,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingMonitoredApp(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('packageName: $packageName, ')
+          ..write('appLabel: $appLabel, ')
+          ..write('dailyLimitMin: $dailyLimitMin, ')
+          ..write('sessionLimitMin: $sessionLimitMin, ')
+          ..write('active: $active')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    packageName,
+    appLabel,
+    dailyLimitMin,
+    sessionLimitMin,
+    active,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WellbeingMonitoredApp &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.packageName == this.packageName &&
+          other.appLabel == this.appLabel &&
+          other.dailyLimitMin == this.dailyLimitMin &&
+          other.sessionLimitMin == this.sessionLimitMin &&
+          other.active == this.active);
+}
+
+class WellbeingMonitoredAppsCompanion
+    extends UpdateCompanion<WellbeingMonitoredApp> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> packageName;
+  final Value<String> appLabel;
+  final Value<int?> dailyLimitMin;
+  final Value<int?> sessionLimitMin;
+  final Value<bool> active;
+  final Value<int> rowid;
+  const WellbeingMonitoredAppsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.packageName = const Value.absent(),
+    this.appLabel = const Value.absent(),
+    this.dailyLimitMin = const Value.absent(),
+    this.sessionLimitMin = const Value.absent(),
+    this.active = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WellbeingMonitoredAppsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required String packageName,
+    required String appLabel,
+    this.dailyLimitMin = const Value.absent(),
+    this.sessionLimitMin = const Value.absent(),
+    this.active = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : packageName = Value(packageName),
+       appLabel = Value(appLabel);
+  static Insertable<WellbeingMonitoredApp> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? packageName,
+    Expression<String>? appLabel,
+    Expression<int>? dailyLimitMin,
+    Expression<int>? sessionLimitMin,
+    Expression<bool>? active,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (packageName != null) 'package_name': packageName,
+      if (appLabel != null) 'app_label': appLabel,
+      if (dailyLimitMin != null) 'daily_limit_min': dailyLimitMin,
+      if (sessionLimitMin != null) 'session_limit_min': sessionLimitMin,
+      if (active != null) 'active': active,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WellbeingMonitoredAppsCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? packageName,
+    Value<String>? appLabel,
+    Value<int?>? dailyLimitMin,
+    Value<int?>? sessionLimitMin,
+    Value<bool>? active,
+    Value<int>? rowid,
+  }) {
+    return WellbeingMonitoredAppsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      packageName: packageName ?? this.packageName,
+      appLabel: appLabel ?? this.appLabel,
+      dailyLimitMin: dailyLimitMin ?? this.dailyLimitMin,
+      sessionLimitMin: sessionLimitMin ?? this.sessionLimitMin,
+      active: active ?? this.active,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (packageName.present) {
+      map['package_name'] = Variable<String>(packageName.value);
+    }
+    if (appLabel.present) {
+      map['app_label'] = Variable<String>(appLabel.value);
+    }
+    if (dailyLimitMin.present) {
+      map['daily_limit_min'] = Variable<int>(dailyLimitMin.value);
+    }
+    if (sessionLimitMin.present) {
+      map['session_limit_min'] = Variable<int>(sessionLimitMin.value);
+    }
+    if (active.present) {
+      map['active'] = Variable<bool>(active.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingMonitoredAppsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('packageName: $packageName, ')
+          ..write('appLabel: $appLabel, ')
+          ..write('dailyLimitMin: $dailyLimitMin, ')
+          ..write('sessionLimitMin: $sessionLimitMin, ')
+          ..write('active: $active, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WellbeingPauseLogsTable extends WellbeingPauseLogs
+    with TableInfo<$WellbeingPauseLogsTable, WellbeingPauseLog> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WellbeingPauseLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: generateUuidV7,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowUtcEpochMs,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowUtcEpochMs,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _triggerKindMeta = const VerificationMeta(
+    'triggerKind',
+  );
+  @override
+  late final GeneratedColumn<String> triggerKind = GeneratedColumn<String>(
+    'trigger_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourcePackageMeta = const VerificationMeta(
+    'sourcePackage',
+  );
+  @override
+  late final GeneratedColumn<String> sourcePackage = GeneratedColumn<String>(
+    'source_package',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationSecMeta = const VerificationMeta(
+    'durationSec',
+  );
+  @override
+  late final GeneratedColumn<int> durationSec = GeneratedColumn<int>(
+    'duration_sec',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _outcomeMeta = const VerificationMeta(
+    'outcome',
+  );
+  @override
+  late final GeneratedColumn<String> outcome = GeneratedColumn<String>(
+    'outcome',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _loggedAtMeta = const VerificationMeta(
+    'loggedAt',
+  );
+  @override
+  late final GeneratedColumn<int> loggedAt = GeneratedColumn<int>(
+    'logged_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    triggerKind,
+    sourcePackage,
+    durationSec,
+    outcome,
+    loggedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'wellbeing_pause_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WellbeingPauseLog> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('trigger_kind')) {
+      context.handle(
+        _triggerKindMeta,
+        triggerKind.isAcceptableOrUnknown(
+          data['trigger_kind']!,
+          _triggerKindMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_triggerKindMeta);
+    }
+    if (data.containsKey('source_package')) {
+      context.handle(
+        _sourcePackageMeta,
+        sourcePackage.isAcceptableOrUnknown(
+          data['source_package']!,
+          _sourcePackageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('duration_sec')) {
+      context.handle(
+        _durationSecMeta,
+        durationSec.isAcceptableOrUnknown(
+          data['duration_sec']!,
+          _durationSecMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_durationSecMeta);
+    }
+    if (data.containsKey('outcome')) {
+      context.handle(
+        _outcomeMeta,
+        outcome.isAcceptableOrUnknown(data['outcome']!, _outcomeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_outcomeMeta);
+    }
+    if (data.containsKey('logged_at')) {
+      context.handle(
+        _loggedAtMeta,
+        loggedAt.isAcceptableOrUnknown(data['logged_at']!, _loggedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_loggedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WellbeingPauseLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WellbeingPauseLog(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      triggerKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}trigger_kind'],
+      )!,
+      sourcePackage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_package'],
+      ),
+      durationSec: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_sec'],
+      )!,
+      outcome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outcome'],
+      )!,
+      loggedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}logged_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WellbeingPauseLogsTable createAlias(String alias) {
+    return $WellbeingPauseLogsTable(attachedDatabase, alias);
+  }
+}
+
+class WellbeingPauseLog extends DataClass
+    implements Insertable<WellbeingPauseLog> {
+  final String id;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+
+  /// Origem do registro: `scheduled`, `manual` ou `app_overlay`.
+  final String triggerKind;
+
+  /// Pacote Android de origem quando acionado por `app_overlay` (nullable).
+  final String? sourcePackage;
+
+  /// Duração em segundos da pausa realizada (ou planejada se pulada/estendida).
+  final int durationSec;
+
+  /// Resultado: `completed`, `extended` ou `skipped`.
+  final String outcome;
+
+  /// Instante UTC em epoch ms.
+  final int loggedAt;
+  const WellbeingPauseLog({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.triggerKind,
+    this.sourcePackage,
+    required this.durationSec,
+    required this.outcome,
+    required this.loggedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['trigger_kind'] = Variable<String>(triggerKind);
+    if (!nullToAbsent || sourcePackage != null) {
+      map['source_package'] = Variable<String>(sourcePackage);
+    }
+    map['duration_sec'] = Variable<int>(durationSec);
+    map['outcome'] = Variable<String>(outcome);
+    map['logged_at'] = Variable<int>(loggedAt);
+    return map;
+  }
+
+  WellbeingPauseLogsCompanion toCompanion(bool nullToAbsent) {
+    return WellbeingPauseLogsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      triggerKind: Value(triggerKind),
+      sourcePackage: sourcePackage == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourcePackage),
+      durationSec: Value(durationSec),
+      outcome: Value(outcome),
+      loggedAt: Value(loggedAt),
+    );
+  }
+
+  factory WellbeingPauseLog.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WellbeingPauseLog(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      triggerKind: serializer.fromJson<String>(json['triggerKind']),
+      sourcePackage: serializer.fromJson<String?>(json['sourcePackage']),
+      durationSec: serializer.fromJson<int>(json['durationSec']),
+      outcome: serializer.fromJson<String>(json['outcome']),
+      loggedAt: serializer.fromJson<int>(json['loggedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'triggerKind': serializer.toJson<String>(triggerKind),
+      'sourcePackage': serializer.toJson<String?>(sourcePackage),
+      'durationSec': serializer.toJson<int>(durationSec),
+      'outcome': serializer.toJson<String>(outcome),
+      'loggedAt': serializer.toJson<int>(loggedAt),
+    };
+  }
+
+  WellbeingPauseLog copyWith({
+    String? id,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? triggerKind,
+    Value<String?> sourcePackage = const Value.absent(),
+    int? durationSec,
+    String? outcome,
+    int? loggedAt,
+  }) => WellbeingPauseLog(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    triggerKind: triggerKind ?? this.triggerKind,
+    sourcePackage: sourcePackage.present
+        ? sourcePackage.value
+        : this.sourcePackage,
+    durationSec: durationSec ?? this.durationSec,
+    outcome: outcome ?? this.outcome,
+    loggedAt: loggedAt ?? this.loggedAt,
+  );
+  WellbeingPauseLog copyWithCompanion(WellbeingPauseLogsCompanion data) {
+    return WellbeingPauseLog(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      triggerKind: data.triggerKind.present
+          ? data.triggerKind.value
+          : this.triggerKind,
+      sourcePackage: data.sourcePackage.present
+          ? data.sourcePackage.value
+          : this.sourcePackage,
+      durationSec: data.durationSec.present
+          ? data.durationSec.value
+          : this.durationSec,
+      outcome: data.outcome.present ? data.outcome.value : this.outcome,
+      loggedAt: data.loggedAt.present ? data.loggedAt.value : this.loggedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingPauseLog(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('triggerKind: $triggerKind, ')
+          ..write('sourcePackage: $sourcePackage, ')
+          ..write('durationSec: $durationSec, ')
+          ..write('outcome: $outcome, ')
+          ..write('loggedAt: $loggedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    triggerKind,
+    sourcePackage,
+    durationSec,
+    outcome,
+    loggedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WellbeingPauseLog &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.triggerKind == this.triggerKind &&
+          other.sourcePackage == this.sourcePackage &&
+          other.durationSec == this.durationSec &&
+          other.outcome == this.outcome &&
+          other.loggedAt == this.loggedAt);
+}
+
+class WellbeingPauseLogsCompanion extends UpdateCompanion<WellbeingPauseLog> {
+  final Value<String> id;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> triggerKind;
+  final Value<String?> sourcePackage;
+  final Value<int> durationSec;
+  final Value<String> outcome;
+  final Value<int> loggedAt;
+  final Value<int> rowid;
+  const WellbeingPauseLogsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.triggerKind = const Value.absent(),
+    this.sourcePackage = const Value.absent(),
+    this.durationSec = const Value.absent(),
+    this.outcome = const Value.absent(),
+    this.loggedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WellbeingPauseLogsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required String triggerKind,
+    this.sourcePackage = const Value.absent(),
+    required int durationSec,
+    required String outcome,
+    required int loggedAt,
+    this.rowid = const Value.absent(),
+  }) : triggerKind = Value(triggerKind),
+       durationSec = Value(durationSec),
+       outcome = Value(outcome),
+       loggedAt = Value(loggedAt);
+  static Insertable<WellbeingPauseLog> custom({
+    Expression<String>? id,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? triggerKind,
+    Expression<String>? sourcePackage,
+    Expression<int>? durationSec,
+    Expression<String>? outcome,
+    Expression<int>? loggedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (triggerKind != null) 'trigger_kind': triggerKind,
+      if (sourcePackage != null) 'source_package': sourcePackage,
+      if (durationSec != null) 'duration_sec': durationSec,
+      if (outcome != null) 'outcome': outcome,
+      if (loggedAt != null) 'logged_at': loggedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WellbeingPauseLogsCompanion copyWith({
+    Value<String>? id,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? triggerKind,
+    Value<String?>? sourcePackage,
+    Value<int>? durationSec,
+    Value<String>? outcome,
+    Value<int>? loggedAt,
+    Value<int>? rowid,
+  }) {
+    return WellbeingPauseLogsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      triggerKind: triggerKind ?? this.triggerKind,
+      sourcePackage: sourcePackage ?? this.sourcePackage,
+      durationSec: durationSec ?? this.durationSec,
+      outcome: outcome ?? this.outcome,
+      loggedAt: loggedAt ?? this.loggedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (triggerKind.present) {
+      map['trigger_kind'] = Variable<String>(triggerKind.value);
+    }
+    if (sourcePackage.present) {
+      map['source_package'] = Variable<String>(sourcePackage.value);
+    }
+    if (durationSec.present) {
+      map['duration_sec'] = Variable<int>(durationSec.value);
+    }
+    if (outcome.present) {
+      map['outcome'] = Variable<String>(outcome.value);
+    }
+    if (loggedAt.present) {
+      map['logged_at'] = Variable<int>(loggedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingPauseLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('triggerKind: $triggerKind, ')
+          ..write('sourcePackage: $sourcePackage, ')
+          ..write('durationSec: $durationSec, ')
+          ..write('outcome: $outcome, ')
+          ..write('loggedAt: $loggedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6616,6 +8437,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $WaterLogsTable waterLogs = $WaterLogsTable(this);
   late final $WorkoutPlansTable workoutPlans = $WorkoutPlansTable(this);
   late final $WorkoutLogsTable workoutLogs = $WorkoutLogsTable(this);
+  late final $WellbeingSettingsTable wellbeingSettings =
+      $WellbeingSettingsTable(this);
+  late final $WellbeingMonitoredAppsTable wellbeingMonitoredApps =
+      $WellbeingMonitoredAppsTable(this);
+  late final $WellbeingPauseLogsTable wellbeingPauseLogs =
+      $WellbeingPauseLogsTable(this);
   late final Index idxSchedNotifModuleStatus = Index(
     'idx_sched_notif_module_status',
     'CREATE INDEX idx_sched_notif_module_status ON scheduled_notifications_index (module_id, status)',
@@ -6640,6 +8467,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_workout_logs_performed_at',
     'CREATE INDEX idx_workout_logs_performed_at ON workout_logs (performed_at)',
   );
+  late final Index idxWellbeingPauseLogsLoggedAt = Index(
+    'idx_wellbeing_pause_logs_logged_at',
+    'CREATE INDEX idx_wellbeing_pause_logs_logged_at ON wellbeing_pause_logs (logged_at)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6656,12 +8487,16 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     waterLogs,
     workoutPlans,
     workoutLogs,
+    wellbeingSettings,
+    wellbeingMonitoredApps,
+    wellbeingPauseLogs,
     idxSchedNotifModuleStatus,
     idxSchedNotifFor,
     idxMedicationsActiveDeleted,
     idxMedDosesLogMedSched,
     idxWaterLogsLoggedAt,
     idxWorkoutLogsPerformedAt,
+    idxWellbeingPauseLogsLoggedAt,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -11084,6 +12919,922 @@ typedef $$WorkoutLogsTableProcessedTableManager =
       WorkoutLog,
       PrefetchHooks Function({bool planId})
     >;
+typedef $$WellbeingSettingsTableCreateCompanionBuilder =
+    WellbeingSettingsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> pauseIntervalMin,
+      Value<int> pauseDurationSec,
+      Value<bool> nightModeEnabled,
+      Value<int> nightModeStartMin,
+      Value<bool> remindersEnabled,
+      Value<bool> androidMonitorEnabled,
+      Value<int> rowid,
+    });
+typedef $$WellbeingSettingsTableUpdateCompanionBuilder =
+    WellbeingSettingsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> pauseIntervalMin,
+      Value<int> pauseDurationSec,
+      Value<bool> nightModeEnabled,
+      Value<int> nightModeStartMin,
+      Value<bool> remindersEnabled,
+      Value<bool> androidMonitorEnabled,
+      Value<int> rowid,
+    });
+
+class $$WellbeingSettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $WellbeingSettingsTable> {
+  $$WellbeingSettingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pauseIntervalMin => $composableBuilder(
+    column: $table.pauseIntervalMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pauseDurationSec => $composableBuilder(
+    column: $table.pauseDurationSec,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get nightModeEnabled => $composableBuilder(
+    column: $table.nightModeEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get nightModeStartMin => $composableBuilder(
+    column: $table.nightModeStartMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get remindersEnabled => $composableBuilder(
+    column: $table.remindersEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get androidMonitorEnabled => $composableBuilder(
+    column: $table.androidMonitorEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WellbeingSettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WellbeingSettingsTable> {
+  $$WellbeingSettingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pauseIntervalMin => $composableBuilder(
+    column: $table.pauseIntervalMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pauseDurationSec => $composableBuilder(
+    column: $table.pauseDurationSec,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get nightModeEnabled => $composableBuilder(
+    column: $table.nightModeEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get nightModeStartMin => $composableBuilder(
+    column: $table.nightModeStartMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get remindersEnabled => $composableBuilder(
+    column: $table.remindersEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get androidMonitorEnabled => $composableBuilder(
+    column: $table.androidMonitorEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WellbeingSettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WellbeingSettingsTable> {
+  $$WellbeingSettingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get pauseIntervalMin => $composableBuilder(
+    column: $table.pauseIntervalMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get pauseDurationSec => $composableBuilder(
+    column: $table.pauseDurationSec,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get nightModeEnabled => $composableBuilder(
+    column: $table.nightModeEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get nightModeStartMin => $composableBuilder(
+    column: $table.nightModeStartMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get remindersEnabled => $composableBuilder(
+    column: $table.remindersEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get androidMonitorEnabled => $composableBuilder(
+    column: $table.androidMonitorEnabled,
+    builder: (column) => column,
+  );
+}
+
+class $$WellbeingSettingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WellbeingSettingsTable,
+          WellbeingSetting,
+          $$WellbeingSettingsTableFilterComposer,
+          $$WellbeingSettingsTableOrderingComposer,
+          $$WellbeingSettingsTableAnnotationComposer,
+          $$WellbeingSettingsTableCreateCompanionBuilder,
+          $$WellbeingSettingsTableUpdateCompanionBuilder,
+          (
+            WellbeingSetting,
+            BaseReferences<
+              _$AppDatabase,
+              $WellbeingSettingsTable,
+              WellbeingSetting
+            >,
+          ),
+          WellbeingSetting,
+          PrefetchHooks Function()
+        > {
+  $$WellbeingSettingsTableTableManager(
+    _$AppDatabase db,
+    $WellbeingSettingsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WellbeingSettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WellbeingSettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WellbeingSettingsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> pauseIntervalMin = const Value.absent(),
+                Value<int> pauseDurationSec = const Value.absent(),
+                Value<bool> nightModeEnabled = const Value.absent(),
+                Value<int> nightModeStartMin = const Value.absent(),
+                Value<bool> remindersEnabled = const Value.absent(),
+                Value<bool> androidMonitorEnabled = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WellbeingSettingsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                pauseIntervalMin: pauseIntervalMin,
+                pauseDurationSec: pauseDurationSec,
+                nightModeEnabled: nightModeEnabled,
+                nightModeStartMin: nightModeStartMin,
+                remindersEnabled: remindersEnabled,
+                androidMonitorEnabled: androidMonitorEnabled,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> pauseIntervalMin = const Value.absent(),
+                Value<int> pauseDurationSec = const Value.absent(),
+                Value<bool> nightModeEnabled = const Value.absent(),
+                Value<int> nightModeStartMin = const Value.absent(),
+                Value<bool> remindersEnabled = const Value.absent(),
+                Value<bool> androidMonitorEnabled = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WellbeingSettingsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                pauseIntervalMin: pauseIntervalMin,
+                pauseDurationSec: pauseDurationSec,
+                nightModeEnabled: nightModeEnabled,
+                nightModeStartMin: nightModeStartMin,
+                remindersEnabled: remindersEnabled,
+                androidMonitorEnabled: androidMonitorEnabled,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WellbeingSettingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WellbeingSettingsTable,
+      WellbeingSetting,
+      $$WellbeingSettingsTableFilterComposer,
+      $$WellbeingSettingsTableOrderingComposer,
+      $$WellbeingSettingsTableAnnotationComposer,
+      $$WellbeingSettingsTableCreateCompanionBuilder,
+      $$WellbeingSettingsTableUpdateCompanionBuilder,
+      (
+        WellbeingSetting,
+        BaseReferences<
+          _$AppDatabase,
+          $WellbeingSettingsTable,
+          WellbeingSetting
+        >,
+      ),
+      WellbeingSetting,
+      PrefetchHooks Function()
+    >;
+typedef $$WellbeingMonitoredAppsTableCreateCompanionBuilder =
+    WellbeingMonitoredAppsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      required String packageName,
+      required String appLabel,
+      Value<int?> dailyLimitMin,
+      Value<int?> sessionLimitMin,
+      Value<bool> active,
+      Value<int> rowid,
+    });
+typedef $$WellbeingMonitoredAppsTableUpdateCompanionBuilder =
+    WellbeingMonitoredAppsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> packageName,
+      Value<String> appLabel,
+      Value<int?> dailyLimitMin,
+      Value<int?> sessionLimitMin,
+      Value<bool> active,
+      Value<int> rowid,
+    });
+
+class $$WellbeingMonitoredAppsTableFilterComposer
+    extends Composer<_$AppDatabase, $WellbeingMonitoredAppsTable> {
+  $$WellbeingMonitoredAppsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get packageName => $composableBuilder(
+    column: $table.packageName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get appLabel => $composableBuilder(
+    column: $table.appLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dailyLimitMin => $composableBuilder(
+    column: $table.dailyLimitMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sessionLimitMin => $composableBuilder(
+    column: $table.sessionLimitMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WellbeingMonitoredAppsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WellbeingMonitoredAppsTable> {
+  $$WellbeingMonitoredAppsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get packageName => $composableBuilder(
+    column: $table.packageName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get appLabel => $composableBuilder(
+    column: $table.appLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dailyLimitMin => $composableBuilder(
+    column: $table.dailyLimitMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sessionLimitMin => $composableBuilder(
+    column: $table.sessionLimitMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WellbeingMonitoredAppsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WellbeingMonitoredAppsTable> {
+  $$WellbeingMonitoredAppsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get packageName => $composableBuilder(
+    column: $table.packageName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get appLabel =>
+      $composableBuilder(column: $table.appLabel, builder: (column) => column);
+
+  GeneratedColumn<int> get dailyLimitMin => $composableBuilder(
+    column: $table.dailyLimitMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sessionLimitMin => $composableBuilder(
+    column: $table.sessionLimitMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get active =>
+      $composableBuilder(column: $table.active, builder: (column) => column);
+}
+
+class $$WellbeingMonitoredAppsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WellbeingMonitoredAppsTable,
+          WellbeingMonitoredApp,
+          $$WellbeingMonitoredAppsTableFilterComposer,
+          $$WellbeingMonitoredAppsTableOrderingComposer,
+          $$WellbeingMonitoredAppsTableAnnotationComposer,
+          $$WellbeingMonitoredAppsTableCreateCompanionBuilder,
+          $$WellbeingMonitoredAppsTableUpdateCompanionBuilder,
+          (
+            WellbeingMonitoredApp,
+            BaseReferences<
+              _$AppDatabase,
+              $WellbeingMonitoredAppsTable,
+              WellbeingMonitoredApp
+            >,
+          ),
+          WellbeingMonitoredApp,
+          PrefetchHooks Function()
+        > {
+  $$WellbeingMonitoredAppsTableTableManager(
+    _$AppDatabase db,
+    $WellbeingMonitoredAppsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WellbeingMonitoredAppsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$WellbeingMonitoredAppsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$WellbeingMonitoredAppsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> packageName = const Value.absent(),
+                Value<String> appLabel = const Value.absent(),
+                Value<int?> dailyLimitMin = const Value.absent(),
+                Value<int?> sessionLimitMin = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WellbeingMonitoredAppsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                packageName: packageName,
+                appLabel: appLabel,
+                dailyLimitMin: dailyLimitMin,
+                sessionLimitMin: sessionLimitMin,
+                active: active,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                required String packageName,
+                required String appLabel,
+                Value<int?> dailyLimitMin = const Value.absent(),
+                Value<int?> sessionLimitMin = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WellbeingMonitoredAppsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                packageName: packageName,
+                appLabel: appLabel,
+                dailyLimitMin: dailyLimitMin,
+                sessionLimitMin: sessionLimitMin,
+                active: active,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WellbeingMonitoredAppsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WellbeingMonitoredAppsTable,
+      WellbeingMonitoredApp,
+      $$WellbeingMonitoredAppsTableFilterComposer,
+      $$WellbeingMonitoredAppsTableOrderingComposer,
+      $$WellbeingMonitoredAppsTableAnnotationComposer,
+      $$WellbeingMonitoredAppsTableCreateCompanionBuilder,
+      $$WellbeingMonitoredAppsTableUpdateCompanionBuilder,
+      (
+        WellbeingMonitoredApp,
+        BaseReferences<
+          _$AppDatabase,
+          $WellbeingMonitoredAppsTable,
+          WellbeingMonitoredApp
+        >,
+      ),
+      WellbeingMonitoredApp,
+      PrefetchHooks Function()
+    >;
+typedef $$WellbeingPauseLogsTableCreateCompanionBuilder =
+    WellbeingPauseLogsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      required String triggerKind,
+      Value<String?> sourcePackage,
+      required int durationSec,
+      required String outcome,
+      required int loggedAt,
+      Value<int> rowid,
+    });
+typedef $$WellbeingPauseLogsTableUpdateCompanionBuilder =
+    WellbeingPauseLogsCompanion Function({
+      Value<String> id,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> triggerKind,
+      Value<String?> sourcePackage,
+      Value<int> durationSec,
+      Value<String> outcome,
+      Value<int> loggedAt,
+      Value<int> rowid,
+    });
+
+class $$WellbeingPauseLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $WellbeingPauseLogsTable> {
+  $$WellbeingPauseLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get triggerKind => $composableBuilder(
+    column: $table.triggerKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourcePackage => $composableBuilder(
+    column: $table.sourcePackage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationSec => $composableBuilder(
+    column: $table.durationSec,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get loggedAt => $composableBuilder(
+    column: $table.loggedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WellbeingPauseLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WellbeingPauseLogsTable> {
+  $$WellbeingPauseLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get triggerKind => $composableBuilder(
+    column: $table.triggerKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourcePackage => $composableBuilder(
+    column: $table.sourcePackage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationSec => $composableBuilder(
+    column: $table.durationSec,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get loggedAt => $composableBuilder(
+    column: $table.loggedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WellbeingPauseLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WellbeingPauseLogsTable> {
+  $$WellbeingPauseLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get triggerKind => $composableBuilder(
+    column: $table.triggerKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sourcePackage => $composableBuilder(
+    column: $table.sourcePackage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationSec => $composableBuilder(
+    column: $table.durationSec,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get outcome =>
+      $composableBuilder(column: $table.outcome, builder: (column) => column);
+
+  GeneratedColumn<int> get loggedAt =>
+      $composableBuilder(column: $table.loggedAt, builder: (column) => column);
+}
+
+class $$WellbeingPauseLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WellbeingPauseLogsTable,
+          WellbeingPauseLog,
+          $$WellbeingPauseLogsTableFilterComposer,
+          $$WellbeingPauseLogsTableOrderingComposer,
+          $$WellbeingPauseLogsTableAnnotationComposer,
+          $$WellbeingPauseLogsTableCreateCompanionBuilder,
+          $$WellbeingPauseLogsTableUpdateCompanionBuilder,
+          (
+            WellbeingPauseLog,
+            BaseReferences<
+              _$AppDatabase,
+              $WellbeingPauseLogsTable,
+              WellbeingPauseLog
+            >,
+          ),
+          WellbeingPauseLog,
+          PrefetchHooks Function()
+        > {
+  $$WellbeingPauseLogsTableTableManager(
+    _$AppDatabase db,
+    $WellbeingPauseLogsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WellbeingPauseLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WellbeingPauseLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WellbeingPauseLogsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> triggerKind = const Value.absent(),
+                Value<String?> sourcePackage = const Value.absent(),
+                Value<int> durationSec = const Value.absent(),
+                Value<String> outcome = const Value.absent(),
+                Value<int> loggedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WellbeingPauseLogsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                triggerKind: triggerKind,
+                sourcePackage: sourcePackage,
+                durationSec: durationSec,
+                outcome: outcome,
+                loggedAt: loggedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                required String triggerKind,
+                Value<String?> sourcePackage = const Value.absent(),
+                required int durationSec,
+                required String outcome,
+                required int loggedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WellbeingPauseLogsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                triggerKind: triggerKind,
+                sourcePackage: sourcePackage,
+                durationSec: durationSec,
+                outcome: outcome,
+                loggedAt: loggedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WellbeingPauseLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WellbeingPauseLogsTable,
+      WellbeingPauseLog,
+      $$WellbeingPauseLogsTableFilterComposer,
+      $$WellbeingPauseLogsTableOrderingComposer,
+      $$WellbeingPauseLogsTableAnnotationComposer,
+      $$WellbeingPauseLogsTableCreateCompanionBuilder,
+      $$WellbeingPauseLogsTableUpdateCompanionBuilder,
+      (
+        WellbeingPauseLog,
+        BaseReferences<
+          _$AppDatabase,
+          $WellbeingPauseLogsTable,
+          WellbeingPauseLog
+        >,
+      ),
+      WellbeingPauseLog,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -11114,4 +13865,13 @@ class $AppDatabaseManager {
       $$WorkoutPlansTableTableManager(_db, _db.workoutPlans);
   $$WorkoutLogsTableTableManager get workoutLogs =>
       $$WorkoutLogsTableTableManager(_db, _db.workoutLogs);
+  $$WellbeingSettingsTableTableManager get wellbeingSettings =>
+      $$WellbeingSettingsTableTableManager(_db, _db.wellbeingSettings);
+  $$WellbeingMonitoredAppsTableTableManager get wellbeingMonitoredApps =>
+      $$WellbeingMonitoredAppsTableTableManager(
+        _db,
+        _db.wellbeingMonitoredApps,
+      );
+  $$WellbeingPauseLogsTableTableManager get wellbeingPauseLogs =>
+      $$WellbeingPauseLogsTableTableManager(_db, _db.wellbeingPauseLogs);
 }

@@ -244,4 +244,7 @@ class WorkoutsModule implements AppModule {
   }) {
     return WorkoutsDao(db).importModuleData(data, mode: mode);
   }
+
+  @override
+  Future<void> onModuleDisabled() async {}
 }

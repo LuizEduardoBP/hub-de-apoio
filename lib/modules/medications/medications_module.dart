@@ -303,4 +303,7 @@ class MedicationsModule implements AppModule {
   }) {
     return MedicationsDao(db).importModuleData(data, mode: mode);
   }
+
+  @override
+  Future<void> onModuleDisabled() async {}
 }

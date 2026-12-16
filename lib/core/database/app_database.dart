@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import '../../modules/digital_wellbeing/data/wellbeing_tables.dart';
 import '../../modules/medications/data/medications_tables.dart';
 import '../../modules/water/data/water_tables.dart';
 import '../../modules/workouts/data/workouts_tables.dart';
@@ -24,13 +25,16 @@ part 'app_database.g.dart';
     WaterLogs,
     WorkoutPlans,
     WorkoutLogs,
+    WellbeingSettings,
+    WellbeingMonitoredApps,
+    WellbeingPauseLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -40,6 +44,11 @@ class AppDatabase extends _$AppDatabase {
         'CREATE UNIQUE INDEX IF NOT EXISTS idx_med_doses_unique_occurrence '
         'ON medication_doses_log (schedule_id, scheduled_at) '
         'WHERE deleted_at IS NULL AND schedule_id IS NOT NULL',
+      );
+      await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_wellbeing_monitored_apps_unique_pkg '
+        'ON wellbeing_monitored_apps (package_name) '
+        'WHERE deleted_at IS NULL',
       );
     },
     onUpgrade: (m, from, to) async {
@@ -56,6 +65,20 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'CREATE INDEX IF NOT EXISTS idx_workout_logs_performed_at '
           'ON workout_logs (performed_at)',
+        );
+      }
+      if (from < 3) {
+        await m.createTable(wellbeingSettings);
+        await m.createTable(wellbeingMonitoredApps);
+        await m.createTable(wellbeingPauseLogs);
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_wellbeing_monitored_apps_unique_pkg '
+          'ON wellbeing_monitored_apps (package_name) '
+          'WHERE deleted_at IS NULL',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS idx_wellbeing_pause_logs_logged_at '
+          'ON wellbeing_pause_logs (logged_at)',
         );
       }
     },
