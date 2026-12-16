@@ -11,6 +11,7 @@ import 'core/notifications/notification_gateway.dart';
 import 'core/providers/core_providers.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'modules/digital_wellbeing/digital_wellbeing_module.dart';
 import 'modules/medications/medications_module.dart';
 import 'modules/water/water_module.dart';
 import 'modules/workouts/workouts_module.dart';
@@ -92,10 +93,13 @@ class AppBootstrap {
           },
     );
 
+    final digitalWellbeingModule = const DigitalWellbeingModule();
+
     final registry = ModuleRegistry([
       medicationsModule,
       waterModule,
       workoutsModule,
+      digitalWellbeingModule,
     ]);
     await registry.seedInstalledModules(db);
 

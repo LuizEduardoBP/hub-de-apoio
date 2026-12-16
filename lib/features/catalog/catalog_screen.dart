@@ -46,39 +46,41 @@ class CatalogScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 10),
               ],
-              const SizedBox(height: 16),
-              Text(
-                'Próximas fases',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: colors.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 8),
-              for (final upcoming in kUpcomingModules) ...[
-                Card(
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    leading: CircleAvatar(
-                      backgroundColor: upcoming.accentColor.withValues(
-                        alpha: 0.14,
-                      ),
-                      foregroundColor: upcoming.accentColor,
-                      child: Icon(upcoming.icon),
-                    ),
-                    title: Text(upcoming.name),
-                    subtitle: Text(upcoming.shortDescription),
-                    trailing: Chip(
-                      label: Text('Em breve · ${upcoming.phaseLabel}'),
-                      visualDensity: VisualDensity.compact,
-                      side: BorderSide.none,
-                    ),
+              if (kUpcomingModules.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(
+                  'Próximas fases',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: colors.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
+                for (final upcoming in kUpcomingModules) ...[
+                  Card(
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      leading: CircleAvatar(
+                        backgroundColor: upcoming.accentColor.withValues(
+                          alpha: 0.14,
+                        ),
+                        foregroundColor: upcoming.accentColor,
+                        child: Icon(upcoming.icon),
+                      ),
+                      title: Text(upcoming.name),
+                      subtitle: Text(upcoming.shortDescription),
+                      trailing: Chip(
+                        label: Text('Em breve · ${upcoming.phaseLabel}'),
+                        visualDensity: VisualDensity.compact,
+                        side: BorderSide.none,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
               ],
             ],
           );
